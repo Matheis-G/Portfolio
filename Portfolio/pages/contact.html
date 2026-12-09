@@ -1,30 +1,49 @@
-<form
-action="https://formspree.io/f/{FORM_ID}"
-class="formulaire-contact"
-target="_top"
-method="POST"
->
-<div class="champ-formulaire">
-  <label class="etiquette-formulaire" for="name" data-lang="form_name">Nom</label>
-  <input class="entree-formulaire" id="name" name="name" required />
+<div class="page">
+
+    <header class="entete-page">
+        <h1 class="titre-page" data-lang="contact_title"></h1>
+        <p class="sous-titre-page" data-lang="contact_intro"></p>
+    </header>
+
+    <div class="contact-grille">
+
+        <form action="https://formspree.io/f/{FORM_ID}" class="formulaire" target="_top" method="POST">
+            <div class="champs-duo">
+                <div class="champ">
+                    <label for="name" data-lang="form_name"></label>
+                    <input id="name" name="name" type="text" autocomplete="name" data-lang-placeholder="form_name_ph" required>
+                </div>
+                <div class="champ">
+                    <label for="email" data-lang="form_email"></label>
+                    <input id="email" name="email" type="email" autocomplete="email" data-lang-placeholder="form_email_ph" aria-describedby="aide-email" required>
+                    <p class="aide-champ" id="aide-email" data-lang="form_email_help"></p>
+                </div>
+            </div>
+
+            <div class="champ">
+                <label for="subject" data-lang="form_subject"></label>
+                <input id="subject" name="_subject" type="text" data-lang-placeholder="form_subject_ph">
+            </div>
+
+            <div class="champ">
+                <label for="message" data-lang="form_msg"></label>
+                <textarea id="message" name="message" data-lang-placeholder="form_msg_ph" aria-describedby="aide-message" required></textarea>
+                <p class="aide-champ" id="aide-message" data-lang="form_msg_help"></p>
+            </div>
+
+            <div>
+                <button class="bouton bouton-principal" type="submit" data-lang="btn_send"></button>
+            </div>
+        </form>
+
+        <aside class="contact-aside">
+            <h2 class="titre-section" data-lang="contact_elsewhere"></h2>
+            <ul class="liens-contact">
+                <li><a href="https://linkedin.com/in/matheis-gilbrin" target="_blank" rel="noopener" class="lien-externe">LinkedIn</a></li>
+                <li><a href="https://github.com/Matheis-G" target="_blank" rel="noopener" class="lien-externe">GitHub</a></li>
+            </ul>
+        </aside>
+
+    </div>
+
 </div>
-<div class="champ-formulaire">
-  <label class="etiquette-formulaire" for="email" data-lang="form_email">Email</label>
-  <input class="entree-formulaire" id="email" name="email" required />
-  <p class="description-champ" data-lang="form_email_help">
-  </p>
-</div>
-<div class="champ-formulaire">
-  <label class="etiquette-formulaire" for="message" data-lang="form_msg">Message</label>
-  <textarea
-    class="zone-texte-formulaire"
-    id="message"
-    name="message"
-    required
-  ></textarea>
-  <p class="description-champ" data-lang="form_msg_help"></p>
-</div>
-<div class="groupe-bouton-formulaire">
-  <button class="bouton-plein" type="submit" data-lang="btn_send">Envoyer</button>
-</div>
-</form>
